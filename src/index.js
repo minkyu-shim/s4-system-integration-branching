@@ -1,10 +1,12 @@
 const express = require("express");
 const env = require("./config/env");
 const pool = require("./db/pool");
+const itemRoutes = require("./routes/item.routes");
 
 const app = express();
 
 app.use(express.json());
+app.use("/items", itemRoutes);
 
 app.get("/health", (req, res) => {
   res.json({
