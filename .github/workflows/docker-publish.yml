@@ -42,8 +42,9 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=pr,prefix=pr-
-            type=sha,prefix=sha-,format=short
+            type=ref,event=pr
+            type=ref,event=branch
+            type=sha,format=short
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
 
       - name: Build and push Docker image
